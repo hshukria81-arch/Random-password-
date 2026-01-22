@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generators - RandomGen</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎲</text></svg>">
+    <script>
+        // Auth Guard
+        if (!localStorage.getItem('userLoggedIn')) {
+            alert('You must be logged in to access the generators.');
+            window.location.href = 'auth.html';
+        }
+    </script>
+    <style>
+        .tool-container {
+            max-width: 900px;
+            margin: 40px auto 80px;
+            padding: 0 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-main);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px var(--color-primary-glow);
+        }
+
+        .generator-panel {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .generator-panel.active {
+            display: block;
+        }
+
+        /* Result Display Area */
+        .result-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .result-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            word-break: break-all;
+            /* Gradient text */
+            background: var(--gradient-main);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .controls {
+            display: grid;
+            gap: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 10px var(--color-primary);
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .checkbox-label input {
+            accent-color: var(--color-primary);
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Color Generator Specific */
+        .color-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            transition: var(--transition);
+        }
+
+        .copy-btn {
+            margin-top: 1rem;
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            border-color: white;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="glass-nav">
+        <div class="container">
+            <nav>
+                <a href="../index.html" class="logo">Random<span>Gen</span></a>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="generator.html" class="active">Generators</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="auth.html" class="btn btn-primary" style="padding: 8px 20px;">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="header-section" style="padding-top: 120px; text-align: center;">
+        <h1>Your Toolkit</h1>
+        <p style="color: var(--text-muted);">Choose a tool to start generating.</p>
+    </div>
+
+    <div class="tool-container">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="number">🔢 Number</button>
+            <button class="tab-btn" data-tab="password">🔐 Password</button>
+            <button class="tab-btn" data-tab="color">🎨 Color</button>
+        </div>
+
+        <!-- Number Generator -->
+        <div id="number" class="glass-panel generator-panel active" style="padding: 3rem;">
+            <div class="result-box">
+                <div id="number-result" class="result-value">0</div>
+                <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.9rem;">Random Number</p>
+            </div>
+
+            <div class="controls">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label style="color: var(--text-muted); display: block; margin-bottom: 8px;">Min Value</label>
+                        <input type="number" id="num-min" value="1"
+                            style="width: 100%; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 8px; color: white;">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: var(--text-muted); display: block; margin-bottom: 8px;">Max Value</label>
+                        <input type="number" id="num-max" value="100"
+                            style="width: 100%; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 8px; color: white;">
+                    </div>
+                </div>
+                <button id="btn-gen-number" class="btn btn-primary" style="width: 100%;">Generate Number</button>
+            </div>
+        </div>
+
+        <!-- Password Generator -->
+        <div id="password" class="glass-panel generator-panel" style="padding: 3rem;">
+            <div class="result-box">
+                <div id="pass-result" class="result-value" style="font-size: 2rem; word-break: break-all;">-</div>
+                <button class="copy-btn" id="copy-pass">Copy to Clipboard</button>
+            </div>
+
+            <div class="controls">
+                <div class="slider-group">
+                    <div style="display: flex; justify-content: space-between;">
+                        <label style="color: var(--text-muted);">Length</label>
+                        <span id="length-val" style="color: var(--color-primary); font-weight: bold;">12</span>
+                    </div>
+                    <input type="range" id="pass-length" min="4" max="32" value="12">
+                </div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-label"><input type="checkbox" id="use-upper" checked> Uppercase</label>
+                    <label class="checkbox-label"><input type="checkbox" id="use-lower" checked> Lowercase</label>
+                    <label class="checkbox-label"><input type="checkbox" id="use-num" checked> Numbers</label>
+                    <label class="checkbox-label"><input type="checkbox" id="use-sym" checked> Symbols</label>
+                </div>
+
+                <button id="btn-gen-pass" class="btn btn-primary" style="width: 100%;">Generate Password</button>
+            </div>
+        </div>
+
+        <!-- Color Generator -->
+        <div id="color" class="glass-panel generator-panel" style="padding: 3rem;">
+            <div class="result-box">
+                <div id="color-preview" class="color-preview" style="background-color: var(--color-primary);"></div>
+                <div id="color-hex" class="result-value" style="font-size: 2.5rem;">#??????</div>
+                <div id="color-rgb" style="color: var(--text-muted); margin-top: 5px;">rgb(?, ?, ?)</div>
+                <button class="copy-btn" id="copy-color">Copy Hex</button>
+            </div>
+
+            <div class="controls">
+                <button id="btn-gen-color" class="btn btn-primary" style="width: 100%;">Generate New Color</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/generator.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RandomGen - The Ultimate Random Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎲</text></svg>">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="glass-nav">
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Random<span>Gen</span></a>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="html/generator.html">Generators</a></li>
+                    <li><a href="html/about.html">About</a></li>
+                    <li><a href="html/contact.html">Contact</a></li>
+                    <li><a href="html/auth.html" class="btn btn-primary" style="padding: 8px 20px;">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="padding-top: 160px; padding-bottom: 80px;">
+        <div class="container grid-2">
+            <div class="hero-content fade-in">
+                <h4 class="text-accent" style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">The
+                    Ultimate Toolkit</h4>
+                <h1 class="mb-2">Randomness <br>Reimagined.</h1>
+                <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 500px;">
+                    Generate numbers, secure passwords, and vibrant color palettes with our beautiful, high-performance
+                    tools.
+                </p>
+                <div class="cta-group " style="display: flex; gap: 1rem;">
+                    <a href="html/generator.html" class="btn btn-primary">Start Generating</a>
+                    <a href="html/about.html" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image animate-float fade-in delay-2">
+                <!-- Abstract 3D-like Shape using CSS/SVG placeholder for now -->
+                <div class="glass-panel"
+                    style="height: 400px; width: 100%; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                    <div
+                        style="position: absolute; width: 150px; height: 150px; background: var(--color-primary); border-radius: 50%; blur(50px); filter: blur(60px); top: 20%; left: 20%;">
+                    </div>
+                    <div
+                        style="position: absolute; width: 200px; height: 200px; background: var(--color-accent); border-radius: 50%; filter: blur(70px); bottom: 20%; right: 20%;">
+                    </div>
+                    <div class="content" style="z-index: 1; text-align: center;">
+                        <span style="font-size: 5rem;">🎲</span>
+                        <div style="margin-top: 1rem; font-weight: 700; font-size: 1.5rem;">Pure Chance</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Preview -->
+    <section class="features" style="padding: 80px 0;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 class="fade-in delay-3">Powerful Generators</h2>
+                <p style="color: var(--text-muted);">Everything you need in one place.</p>
+            </div>
+
+            <div class="grid-3"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <!-- Card 1 -->
+                <div class="glass-panel fade-in delay-1" style="padding: 2rem; transition: var(--transition);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔢</div>
+                    <h3>Number Generator</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Generate true random numbers within any
+                        range for your contests or data needs.</p>
+                    <a href="html/generator.html?type=number"
+                        style="color: var(--color-primary); text-decoration: none; font-weight: 600;">Try it now
+                        &rarr;</a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel fade-in delay-2" style="padding: 2rem;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔐</div>
+                    <h3>Secure Passwords</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Create uncrackable passwords with custom
+                        length and character sets instantly.</p>
+                    <a href="html/generator.html?type=password"
+                        style="color: var(--color-primary); text-decoration: none; font-weight: 600;">Try it now
+                        &rarr;</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel fade-in delay-3" style="padding: 2rem;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🎨</div>
+                    <h3>Color Palettes</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Discover beautiful random color
+                        combinations for your next design project.</p>
+                    <a href="html/generator.html?type=color"
+                        style="color: var(--color-primary); text-decoration: none; font-weight: 600;">Try it now
+                        &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer
+        style="border-top: 1px solid var(--glass-border); padding: 40px 0; margin-top: 4rem; background: rgba(0,0,0,0.2);">
+        <div class="container" style="text-align: center; color: var(--text-muted);">
+            <p>&copy; 2024 RandomGen. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
